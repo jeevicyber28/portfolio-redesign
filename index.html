@@ -62,7 +62,7 @@
             <span>CV</span>
           </a>
           <a href="#contact" class="btn-hire-me">Hire me</a>
-          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navMenu">
             <span></span>
             <span></span>
             <span></span>
@@ -884,10 +884,10 @@
         <!-- Filter & Search Controls -->
         <div class="cert-controls">
           <div class="cert-tabs" id="certTabs">
-            <button class="cert-tab-btn active" data-filter="all">All (24)</button>
-            <button class="cert-tab-btn" data-filter="ctf">CTFs (11)</button>
-            <button class="cert-tab-btn" data-filter="internship">Internships (5)</button>
-            <button class="cert-tab-btn" data-filter="course">Courses &amp; Webinars (9)</button>
+            <button class="cert-tab-btn active" data-filter="all" aria-pressed="true">All (24)</button>
+            <button class="cert-tab-btn" data-filter="ctf" aria-pressed="false">CTFs (11)</button>
+            <button class="cert-tab-btn" data-filter="internship" aria-pressed="false">Internships (5)</button>
+            <button class="cert-tab-btn" data-filter="course" aria-pressed="false">Courses &amp; Webinars (9)</button>
           </div>
           <div class="cert-search-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -899,7 +899,7 @@
         <div class="certs-grid" id="certGrid">
 
           <!-- 1. MIRAGE CTF 1ST PLACE SCOREBOARD -->
-          <div class="cert-item" data-cat="ctf" data-full="mirage_1st_scoreboard.jpg" data-title="Mirage CTF 2.0 — Rank #1 Champion Scoreboard (9,108 pts)" data-issuer="Amrita Vishwa Vidyapeetham · 1st Place Winner">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="mirage_1st_scoreboard.jpg" data-title="Mirage CTF 2.0 — Rank #1 Champion Scoreboard (9,108 pts)" data-issuer="Amrita Vishwa Vidyapeetham · 1st Place Winner">
             <div class="cert-thumb">
               <img src="mirage_1st_scoreboard.jpg" alt="Mirage CTF 1st Place Scoreboard" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Scoreboard ↗</span></div>
@@ -913,7 +913,7 @@
           </div>
 
           <!-- 2. AURA CTF 1ST PLACE & INTERNSHIP AWARD PHOTO -->
-          <div class="cert-item" data-cat="ctf internship" data-full="aura_ctf_win.png" data-title="AURA CTF 1st Place Champion &amp; Cybersecurity Internship Award" data-issuer="Mahendra Engineering College · 1st Place Winner">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf internship" data-full="aura_ctf_win.png" data-title="AURA CTF 1st Place Champion &amp; Cybersecurity Internship Award" data-issuer="Mahendra Engineering College · 1st Place Winner">
             <div class="cert-thumb">
               <img src="aura_ctf_win.png" alt="AURA CTF 1st Place Award Ceremony" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Award Photo ↗</span></div>
@@ -927,7 +927,7 @@
           </div>
 
           <!-- 3. HACKERS GAMBIT GRAND FINALE QUALIFIER SCOREBOARD -->
-          <div class="cert-item" data-cat="ctf" data-full="hackers_gambit.jpg" data-title="Hackers Gambit CTF — 24-Hour Offline Grand Finale Qualifier (Rank #10)" data-issuer="Jaihind College of Engineering · Team BitBr34kers">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="hackers_gambit.jpg" data-title="Hackers Gambit CTF — 24-Hour Offline Grand Finale Qualifier (Rank #10)" data-issuer="Jaihind College of Engineering · Team BitBr34kers">
             <div class="cert-thumb">
               <img src="hackers_gambit.jpg" alt="Hackers Gambit CTF Scoreboard" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Scoreboard ↗</span></div>
@@ -941,7 +941,7 @@
           </div>
 
           <!-- 4. $N1PH3RS 3.0 / EXORCISTS X TAMILCTF TOP 6 BANNER -->
-          <div class="cert-item" data-cat="ctf internship" data-full="sn1ph3rs_top6_banner.jpg" data-title="Exorcists x TamilCTF / $N1PH3RS 3.0 — Top 6th Place Official Banner &amp; Internship Award" data-issuer="St. Joseph's College, Chennai · Team BitBr34kers">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf internship" data-full="sn1ph3rs_top6_banner.jpg" data-title="Exorcists x TamilCTF / $N1PH3RS 3.0 — Top 6th Place Official Banner &amp; Internship Award" data-issuer="St. Joseph's College, Chennai · Team BitBr34kers">
             <div class="cert-thumb">
               <img src="sn1ph3rs_top6_banner.jpg" alt="Exorcists x TamilCTF Top 6th Place Banner" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Honor Banner ↗</span></div>
@@ -955,7 +955,7 @@
           </div>
 
           <!-- 5. DOOMS CTF OFFICIAL CERTIFICATE -->
-          <div class="cert-item" data-cat="ctf" data-full="dooms_ctf_cert.jpg" data-title="Dooms CTF — Official Certificate of Participation (Jeeviraj V)" data-issuer="Jerusalem College of Engineering · Cyber Nexus Club">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="dooms_ctf_cert.jpg" data-title="Dooms CTF — Official Certificate of Participation (Jeeviraj V)" data-issuer="Jerusalem College of Engineering · Cyber Nexus Club">
             <div class="cert-thumb">
               <img src="dooms_ctf_cert.jpg" alt="Dooms CTF Official Certificate" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -969,7 +969,7 @@
           </div>
 
           <!-- 6. MIRAGE CTF HACKATHON ARENA LIVE ARENA PHOTO -->
-          <div class="cert-item" data-cat="ctf" data-full="mirage_hackathon_hall.jpg" data-title="Mirage CTF 2.0 — 16-Hour Hackathon Arena (Amrita Vishwa Vidyapeetham)" data-issuer="Amrita Vishwa Vidyapeetham · Live Hackathon">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="mirage_hackathon_hall.jpg" data-title="Mirage CTF 2.0 — 16-Hour Hackathon Arena (Amrita Vishwa Vidyapeetham)" data-issuer="Amrita Vishwa Vidyapeetham · Live Hackathon">
             <div class="cert-thumb">
               <img src="mirage_hackathon_hall.jpg" alt="Mirage CTF 16-Hour Hackathon Arena" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Arena Photo ↗</span></div>
@@ -983,7 +983,7 @@
           </div>
 
           <!-- 7. $N1PH3RS 3.0 PARTICIPANT BADGE -->
-          <div class="cert-item" data-cat="ctf" data-full="sn1ph3rs_id_badge.jpg" data-title="$N1PH3RS 3.0 International CTF — Official Participant Badges (Jeevi Raj V)" data-issuer="St. Joseph's Group of Institutions · Team BitBr34kers">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="sn1ph3rs_id_badge.jpg" data-title="$N1PH3RS 3.0 International CTF — Official Participant Badges (Jeevi Raj V)" data-issuer="St. Joseph's Group of Institutions · Team BitBr34kers">
             <div class="cert-thumb">
               <img src="sn1ph3rs_id_badge.jpg" alt="$N1PH3RS 3.0 Participant Badges" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect ID Badges ↗</span></div>
@@ -996,7 +996,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="course" data-full="certs/cert_1.jpg" data-title="Building Secure & Scalable Systems: Cloud, DevOps & Cybersecurity" data-issuer="SecForgTek Solutions × MPeoples">
+          <div class="cert-item" tabindex="0" role="button" data-cat="course" data-full="certs/cert_1.jpg" data-title="Building Secure & Scalable Systems: Cloud, DevOps & Cybersecurity" data-issuer="SecForgTek Solutions × MPeoples">
             <div class="cert-thumb">
               <img src="certs/cert_1.jpg" alt="Building Secure & Scalable Systems" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1009,7 +1009,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="ctf" data-full="certs/cert_2.jpg" data-title="UNI6CTF 1.0 — Capture The Flag" data-issuer="UNI6CTF × Cyber Leelawat · Team Bitbr34Kers">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="certs/cert_2.jpg" data-title="UNI6CTF 1.0 — Capture The Flag" data-issuer="UNI6CTF × Cyber Leelawat · Team Bitbr34Kers">
             <div class="cert-thumb">
               <img src="certs/cert_2.jpg" alt="UNI6CTF 1.0" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1022,7 +1022,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="course" data-full="certs/cert_3.jpg" data-title="Social Engineering & Ethical Hacking" data-issuer="CappricioSec University">
+          <div class="cert-item" tabindex="0" role="button" data-cat="course" data-full="certs/cert_3.jpg" data-title="Social Engineering & Ethical Hacking" data-issuer="CappricioSec University">
             <div class="cert-thumb">
               <img src="certs/cert_3.jpg" alt="Social Engineering & Ethical Hacking" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1035,7 +1035,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="course" data-full="certs/cert_4.jpg" data-title="Career Essentials in Data Analysis" data-issuer="LinkedIn Learning × Microsoft">
+          <div class="cert-item" tabindex="0" role="button" data-cat="course" data-full="certs/cert_4.jpg" data-title="Career Essentials in Data Analysis" data-issuer="LinkedIn Learning × Microsoft">
             <div class="cert-thumb">
               <img src="certs/cert_4.jpg" alt="Career Essentials in Data Analysis" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1048,7 +1048,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="course" data-full="certs/cert_5.jpg" data-title="Networking Basics" data-issuer="Cisco Networking Academy">
+          <div class="cert-item" tabindex="0" role="button" data-cat="course" data-full="certs/cert_5.jpg" data-title="Networking Basics" data-issuer="Cisco Networking Academy">
             <div class="cert-thumb">
               <img src="certs/cert_5.jpg" alt="Networking Basics" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1061,7 +1061,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="ctf" data-full="certs/cert_6.jpg" data-title="THJCC CTF 2026 — Taiwan Joint High School Security Competition" data-issuer="HIT × NCSE Network">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="certs/cert_6.jpg" data-title="THJCC CTF 2026 — Taiwan Joint High School Security Competition" data-issuer="HIT × NCSE Network">
             <div class="cert-thumb">
               <img src="certs/cert_6.jpg" alt="THJCC CTF 2026" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1074,7 +1074,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="course" data-full="certs/cert_7.jpg" data-title="Introduction to API Pentesting & Bug Bounty 101" data-issuer="CappricioSec University">
+          <div class="cert-item" tabindex="0" role="button" data-cat="course" data-full="certs/cert_7.jpg" data-title="Introduction to API Pentesting & Bug Bounty 101" data-issuer="CappricioSec University">
             <div class="cert-thumb">
               <img src="certs/cert_7.jpg" alt="API Pentesting & Bug Bounty" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1087,7 +1087,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="internship" data-full="certs/cert_8.jpg" data-title="Cyber Security Internship" data-issuer="SkillCraft Technology">
+          <div class="cert-item" tabindex="0" role="button" data-cat="internship" data-full="certs/cert_8.jpg" data-title="Cyber Security Internship" data-issuer="SkillCraft Technology">
             <div class="cert-thumb">
               <img src="certs/cert_8.jpg" alt="Cyber Security Internship" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1100,7 +1100,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="ctf" data-full="certs/cert_9.jpg" data-title="BroncoCTF 2026 — Santa Clara University's 7th CTF" data-issuer="BroncoSec · Team BitBr34kers">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="certs/cert_9.jpg" data-title="BroncoCTF 2026 — Santa Clara University's 7th CTF" data-issuer="BroncoSec · Team BitBr34kers">
             <div class="cert-thumb">
               <img src="certs/cert_9.jpg" alt="BroncoCTF 2026" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1113,7 +1113,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="ctf" data-full="certs/cert_10.jpg" data-title="UNI6CTF 1.0 — National Level Competition" data-issuer="UNI6CTF · Team BitBr34kers">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="certs/cert_10.jpg" data-title="UNI6CTF 1.0 — National Level Competition" data-issuer="UNI6CTF · Team BitBr34kers">
             <div class="cert-thumb">
               <img src="certs/cert_10.jpg" alt="UNI6CTF 1.0 National" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1126,7 +1126,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="internship" data-full="certs/cert_11.jpg" data-title="Cyber Security Internship — Outstanding Remarks" data-issuer="Prodigy InfoTech">
+          <div class="cert-item" tabindex="0" role="button" data-cat="internship" data-full="certs/cert_11.jpg" data-title="Cyber Security Internship — Outstanding Remarks" data-issuer="Prodigy InfoTech">
             <div class="cert-thumb">
               <img src="certs/cert_11.jpg" alt="Prodigy InfoTech Internship" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1139,7 +1139,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="internship" data-full="certs/cert_12.jpg" data-title="Cyber Guard — CMS Penetration Testing Global Program" data-issuer="BCBuzz Technologies">
+          <div class="cert-item" tabindex="0" role="button" data-cat="internship" data-full="certs/cert_12.jpg" data-title="Cyber Guard — CMS Penetration Testing Global Program" data-issuer="BCBuzz Technologies">
             <div class="cert-thumb">
               <img src="certs/cert_12.jpg" alt="Cyber Guard CMS Pentesting" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1152,7 +1152,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="ctf" data-full="certs/cert_13.jpg" data-title="CREST CTF 2026" data-issuer="CREST Cyber Club, Pimpri Chinchwad University">
+          <div class="cert-item" tabindex="0" role="button" data-cat="ctf" data-full="certs/cert_13.jpg" data-title="CREST CTF 2026" data-issuer="CREST Cyber Club, Pimpri Chinchwad University">
             <div class="cert-thumb">
               <img src="certs/cert_13.jpg" alt="CREST CTF 2026" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1165,7 +1165,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="course" data-full="certs/cert_14.jpg" data-title="OWASP Coimbatore Chapter Meetup" data-issuer="OWASP × Kumaraguru College of Technology">
+          <div class="cert-item" tabindex="0" role="button" data-cat="course" data-full="certs/cert_14.jpg" data-title="OWASP Coimbatore Chapter Meetup" data-issuer="OWASP × Kumaraguru College of Technology">
             <div class="cert-thumb">
               <img src="certs/cert_14.jpg" alt="OWASP Coimbatore Meetup" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1178,7 +1178,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="course" data-full="certs/cert_15.jpg" data-title="Phishing Detection Using CyberGuard AI — IJRES Vol. 16, Issue 2" data-issuer="RS Publication">
+          <div class="cert-item" tabindex="0" role="button" data-cat="course" data-full="certs/cert_15.jpg" data-title="Phishing Detection Using CyberGuard AI — IJRES Vol. 16, Issue 2" data-issuer="RS Publication">
             <div class="cert-thumb">
               <img src="certs/cert_15.jpg" alt="IJRES Research Paper Publication" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1191,7 +1191,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="course" data-full="certs/cert_16.jpg" data-title="Career Guidance Webinar" data-issuer="Skilldunia × E-Cell IIT Hyderabad">
+          <div class="cert-item" tabindex="0" role="button" data-cat="course" data-full="certs/cert_16.jpg" data-title="Career Guidance Webinar" data-issuer="Skilldunia × E-Cell IIT Hyderabad">
             <div class="cert-thumb">
               <img src="certs/cert_16.jpg" alt="Career Guidance Webinar" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1204,7 +1204,7 @@
             </div>
           </div>
 
-          <div class="cert-item" data-cat="course" data-full="certs/cert_17.jpg" data-title="Introduction to Cybersecurity" data-issuer="Cisco Networking Academy">
+          <div class="cert-item" tabindex="0" role="button" data-cat="course" data-full="certs/cert_17.jpg" data-title="Introduction to Cybersecurity" data-issuer="Cisco Networking Academy">
             <div class="cert-thumb">
               <img src="certs/cert_17.jpg" alt="Introduction to Cybersecurity" loading="lazy">
               <div class="cert-hover-overlay"><span>Inspect Certificate ↗</span></div>
@@ -1253,7 +1253,7 @@
               <div class="contact-icon-box red-box">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               </div>
-              <button class="contact-action-btn copy-btn action-red" data-copy="jeevicyber28@gmail.com" title="Copy Email">
+              <button class="contact-action-btn copy-btn action-red" data-copy="jeevicyber28@gmail.com" title="Copy Email" aria-label="Copy Email Address">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
               </button>
             </div>
@@ -1267,7 +1267,7 @@
               <div class="contact-icon-box red-box">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               </div>
-              <button class="contact-action-btn copy-btn action-red" data-copy="+918524087686" title="Copy Phone">
+              <button class="contact-action-btn copy-btn action-red" data-copy="+918524087686" title="Copy Phone" aria-label="Copy Phone Number">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
               </button>
             </div>
@@ -1320,7 +1320,7 @@
   </div>
 
   <!-- LIGHTBOX MODAL (Full Certificate Inspection) -->
-  <div class="lightbox-modal" id="lightboxModal">
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
     <div class="lightbox-dialog">
       <div class="lightbox-header">
         <div class="lightbox-title" id="lightboxTitle">Certificate Preview</div>
