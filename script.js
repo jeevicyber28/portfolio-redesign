@@ -72,26 +72,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileToggle = document.getElementById('mobileToggle');
   const navMenu = document.getElementById('navMenu');
 
+  function setMobileMenu(open) {
+    if (!navMenu || !mobileToggle) return;
+    navMenu.classList.toggle('open', open);
+    mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   if (mobileToggle && navMenu) {
     mobileToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
+      setMobileMenu(!navMenu.classList.contains('open'));
     });
 
     navMenu.querySelectorAll('.nav-link').forEach(link => {
       link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
+        setMobileMenu(false);
       });
     });
   }
 
 
   // ------------------------------------------------------------------------
-  // 3. SCROLL SPY ACTIVE NAV LINK
+  // 3. SCROLL SPY ACTIVE NAV LINK (rAF-throttled)
   // ------------------------------------------------------------------------
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
+  let scrollTicking = false;
 
-  window.addEventListener('scroll', () => {
+  function updateActiveNavLink() {
     const scrollPos = window.scrollY + 140;
 
     sections.forEach(sec => {
@@ -108,7 +115,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
     });
-  });
+    scrollTicking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateActiveNavLink);
+    }
+  }, { passive: true });
 
 
   // ------------------------------------------------------------------------
@@ -142,8 +157,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   certTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      certTabBtns.forEach(b => b.classList.remove('active'));
+      certTabBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       filterCertificates();
     });
   });
@@ -160,33 +179,50 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxImage = document.getElementById('lightboxImage');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+  let lastFocusedTrigger = null;
 
-  function openLightbox(fullSrc, title) {
-    if (lightboxImage && fullSrc) {
+  function openLightbox(fullSrc, title, triggerEl) {
+    if (lightboxModal && lightboxImage && fullSrc) {
+      lastFocusedTrigger = triggerEl || document.activeElement;
       lightboxImage.src = fullSrc;
+      lightboxImage.alt = title || 'Certificate Preview';
       lightboxTitle.textContent = title || 'Preview';
       lightboxModal.classList.add('open');
+      lightboxModal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      if (lightboxCloseBtn) lightboxCloseBtn.focus();
     }
   }
 
   document.querySelectorAll('.cert-item').forEach(item => {
     item.addEventListener('click', () => {
-      openLightbox(item.dataset.full, item.dataset.title);
+      openLightbox(item.dataset.full, item.dataset.title, item);
+    });
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(item.dataset.full, item.dataset.title, item);
+      }
     });
   });
 
   document.querySelectorAll('[data-lightbox-img]').forEach(el => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
-      openLightbox(el.dataset.lightboxImg, el.dataset.lightboxTitle);
+      openLightbox(el.dataset.lightboxImg, el.dataset.lightboxTitle, el);
     });
   });
 
   function closeLightbox() {
     if (lightboxModal) {
       lightboxModal.classList.remove('open');
+      lightboxModal.setAttribute('aria-hidden', 'true');
+      if (lightboxImage) lightboxImage.removeAttribute('src');
       document.body.style.overflow = '';
+      if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+        lastFocusedTrigger.focus();
+      }
+      lastFocusedTrigger = null;
     }
   }
 
@@ -201,14 +237,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightboxModal && lightboxModal.classList.contains('open')) {
-      closeLightbox();
+    if (e.key === 'Escape') {
+      if (lightboxModal && lightboxModal.classList.contains('open')) {
+        closeLightbox();
+      } else if (navMenu && navMenu.classList.contains('open')) {
+        setMobileMenu(false);
+        if (mobileToggle) mobileToggle.focus();
+      }
     }
   });
 
 
   // ------------------------------------------------------------------------
-  // 6. COPY TO CLIPBOARD & TOAST POPUP
+  // 6. COPY TO CLIPBOARD (WITH EXEC-COMMAND FALLBACK) & TOAST POPUP
   // ------------------------------------------------------------------------
   const toastPopup = document.getElementById('toastPopup');
   const toastMessage = document.getElementById('toastMessage');
@@ -225,16 +266,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3000);
   }
 
+  function legacyCopyText(text) {
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    temp.setAttribute('readonly', '');
+    temp.style.position = 'fixed';
+    temp.style.opacity = '0';
+    document.body.appendChild(temp);
+    temp.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    document.body.removeChild(temp);
+    return copied;
+  }
+
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const textToCopy = btn.dataset.copy;
       if (!textToCopy) return;
 
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        showToast(`Copied to clipboard: ${textToCopy}`);
-      }).catch(() => {
-        showToast(`Copied: ${textToCopy}`);
-      });
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast(`Copied to clipboard: ${textToCopy}`);
+        }).catch(() => {
+          showToast(
+            legacyCopyText(textToCopy)
+              ? `Copied to clipboard: ${textToCopy}`
+              : `Unable to copy automatically — please copy: ${textToCopy}`
+          );
+        });
+      } else {
+        showToast(
+          legacyCopyText(textToCopy)
+            ? `Copied to clipboard: ${textToCopy}`
+            : `Unable to copy automatically — please copy: ${textToCopy}`
+        );
+      }
     });
   });
 
