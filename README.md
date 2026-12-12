@@ -29,4 +29,9 @@ Double-click `index.html` to open in any browser (Chrome, Edge, Firefox).
    git push origin main
    ```
 3. Your site will automatically update at https://jeevicyber28.github.io/
-see and tell the improvements 
+
+## Verification
+Run the static accessibility, anchor, and script syntax checks locally with Node.js:
+```bash
+node tests/verify_site.mjs
+```
