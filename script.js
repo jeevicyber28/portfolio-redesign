@@ -36,22 +36,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Toggle between Photo and Mascot (Photo is default)
   function setCardView(view) {
+    if (!portraitView || !mascotView) return;
     if (view === 'photo') {
       portraitView.classList.add('active');
       mascotView.classList.remove('active');
-      togglePhoto.classList.add('active');
-      toggleMascot.classList.remove('active');
+      if (togglePhoto) togglePhoto.classList.add('active');
+      if (toggleMascot) toggleMascot.classList.remove('active');
     } else {
       mascotView.classList.add('active');
       portraitView.classList.remove('active');
-      toggleMascot.classList.add('active');
-      togglePhoto.classList.remove('active');
+      if (toggleMascot) toggleMascot.classList.add('active');
+      if (togglePhoto) togglePhoto.classList.remove('active');
     }
   }
 
   if (cardToggleBtn) {
     cardToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (!portraitView) return;
       const isPhoto = portraitView.classList.contains('active');
       setCardView(isPhoto ? 'mascot' : 'photo');
     });
@@ -59,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (hangingCard) {
     hangingCard.addEventListener('click', (e) => {
-      if (e.target.closest('#cardToggleBtn')) return;
+      if (e.target.closest('#cardToggleBtn') || !portraitView) return;
       const isPhoto = portraitView.classList.contains('active');
       setCardView(isPhoto ? 'mascot' : 'photo');
     });
@@ -273,14 +275,15 @@ document.addEventListener('DOMContentLoaded', () => {
     temp.style.position = 'fixed';
     temp.style.opacity = '0';
     document.body.appendChild(temp);
-    temp.select();
     let copied = false;
     try {
+      temp.select();
       copied = document.execCommand('copy');
     } catch {
       copied = false;
+    } finally {
+      document.body.removeChild(temp);
     }
-    document.body.removeChild(temp);
     return copied;
   }
 
